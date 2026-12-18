@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\ReservationService;
 use Bungalows\TarifNuit;
 use Bungalows\ValidateurDemande;
 
@@ -138,6 +139,41 @@ Flight::route('POST /annuler/@id', function (string $id) {
             ),
         ],
         'resultat' => null,
+    ]);
+});
+
+
+Flight::route('POST /reserver', function () {
+    $pdo = Base::ouvrir();
+    $saisie = demande();
+    $dateJour = jourDuFormulaire();
+
+    $res = ReservationService::reserver($pdo, $saisie, $dateJour);
+
+    if (!$res['ok']) {
+        page([
+            'saisie' => $saisie + ['jour' => $dateJour],
+            'message' => ['type' => 'erreur', 'texte' => $res['erreurs'][0]],
+            'resultat' => [
+                'erreurs' => $res['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => ['jour' => $dateJour],
+        'message' => [
+            'type' => 'ok',
+            'texte' => sprintf(
+                'Réservation #%d confirmée (acompte versé : %s Ar).',
+                $res['id'],
+                number_format($res['devis']['acompte'], 0, ',', ' ')
+            ),
+        ],
     ]);
 });
 
