@@ -17,6 +17,15 @@ final class AnnulationReservation
             || $md <= '01-05';
     }
 
+    private static function estDateValide(string $date): bool
+    {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            return false;
+        }
+        [$y, $m, $d] = array_map('intval', explode('-', $date));
+        return checkdate($m, $d, $y);
+    }
+
     public static function pourcentagePenalite(int $joursAvant, bool $hauteSaison): int
     {
         if ($hauteSaison) {
@@ -58,6 +67,9 @@ final class AnnulationReservation
     {
         if ($reservationId <= 0) {
             return ['ok' => false, 'erreur' => 'Identifiant de réservation invalide.'];
+        }
+        if (!self::estDateValide($dateAnnulation)) {
+            return ['ok' => false, 'erreur' => 'Date d’annulation invalide.'];
         }
 
         $pdo->exec('BEGIN IMMEDIATE');
