@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\AnnulationReservation;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Devis;
@@ -13,13 +13,6 @@ use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les réafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -111,6 +104,40 @@ Flight::route('POST /devis', function () {
             'detail' => $detail,
             'reservable' => $reservable,
         ],
+    ]);
+});
+
+// <-- ICI : juste avant Flight::start()
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Base::ouvrir();
+    $dateAnnulation = jourDuFormulaire();
+
+    $service = new AnnulationReservation();
+    $res = $service->annuler($pdo, (int) $id, $dateAnnulation);
+
+    if (!$res['ok']) {
+        page([
+            'saisie' => ['jour' => $dateAnnulation],
+            'message' => ['type' => 'erreur', 'texte' => $res['erreur'] ?? 'Annulation impossible.'],
+            'resultat' => null,
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => ['jour' => $dateAnnulation],
+        'message' => [
+            'type' => 'ok',
+            'texte' => sprintf(
+                'Réservation #%d annulée (%d %%) — pénalité : %s Ar, remboursement : %s Ar, reste dû : %s Ar.',
+                (int) $id,
+                (int) $res['pct'],
+                number_format((int) $res['penalite'], 0, ' ', ' '),
+                number_format((int) $res['remboursement'], 0, ' ', ' '),
+                number_format((int) $res['reste_du'], 0, ' ', ' ')
+            ),
+        ],
+        'resultat' => null,
     ]);
 });
 
