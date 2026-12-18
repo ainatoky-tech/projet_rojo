@@ -166,12 +166,19 @@ Avant de coder, complétez ce tableau à la main :
 
 | Période 1 | Période 2 | Chevauchement ? |
 |---|---|---|
-| 10 → 14 janvier | 14 → 16 janvier | |
-| 10 → 14 janvier | 13 → 15 janvier | |
-| 10 → 20 janvier | 12 → 13 janvier | |
-| 10 → 12 janvier | 10 → 12 janvier | |
+| 10 → 14 janvier | 14 → 16 janvier | Non (le départ de l'une est l'arrivée de l'autre) |
+| 10 → 14 janvier | 13 → 15 janvier | Oui (nuit du 13 au 14 en commun) |
+| 10 → 20 janvier | 12 → 13 janvier | Oui (période 2 incluse dans période 1) |
+| 10 → 12 janvier | 10 → 12 janvier | Oui (identiques) |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
+Condition : debut1 < fin2 et fin1 > debut2 (en hôtellerie, les bornes sont semi-ouvertes [arrivée, départ[, donc 14 ne chevauche pas 14).
+
+Schéma sur une droite :
+10      12   13   14   15   16         20
+[================= P1 =================)
+              [========= P2 =========)      -> chevauchement (10 < 15 et 14 > 13)
+                   [===== P2' =====)       -> pas de conflit (14 < 14 est faux)
 
 ## Jeux d'essai
 
@@ -196,6 +203,8 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+En hôtellerie, une réservation porte sur des nuits (le jour du départ n'est pas une nuit) : le client sort le matin et le client suivant s'installe l'après-midi, sans aucun chevauchement.
+Exemple de la vie réelle : le premier client quitte le bungalow Ylang le 14 janvier à 10h, l'équipe fait le ménage, puis le second client arrive le 14 janvier à 14h (c'est exactement le cas de Rakoto 10 → 14 janvier 2027 et Rasoa 14 → 16 janvier 2027). Refuser cette arrivée ferait perdre une nuit de location à Mme Voahangy.
 
 ---
 
@@ -237,9 +246,11 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Séjour minimal** (Vanille, inconnu) : 24 → 27 décembre 2027 : refus (5 nuits minimum) ; 14 → 16 juillet 2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison) ; 20 → 23 décembre 2027 : accepté.
 
-**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
+**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).  
+- **Non cumulable :** implique le fait que les remise que le client possède ne peuvent pas s'additionner malgrès le fait qu'il soit valide 10% pour 7 nuits et  8% de fidelité pour les 5 visites de faly , on applique la remise le plus avantageuse pour le client donc le 10%  
+- **Non applicable :** la remise n'existe pas tant que tel ou tel  condition ne sont pas remplis (au moins 1 nuité en haute saison ne suffit pas pour la remise de fidelité)   
 
-**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
+**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?  
 
 ---
 
@@ -279,9 +290,15 @@ Autres essais :
 - Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé).
 - Séjours terminés (R9) : un séjour annulé ou futur ne compte pas.
 
-**Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
+**Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?  
+> Pour une arrivée le 14 juillet 2027, la nuit d'arrivée est encore en saison moyenne on applique les seuils normaux, et 13 jours avant tombe dans le palier 7 à 13 jours -> 30 % de pénalité.
+> Pour une arrivée le 15 juillet 2027, la nuit d'arrivée bascule en haute saison les seuils de jours sont doublés (14 jours devient 28, 7 jours devient 14). À 13 jours avant l'arrivée, on passe sous le seuil des 14 jours et on tombe dans le palier 4 à 13 jours -> 70 % de pénalité.
+
 
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
+> on effacerait toute trace de compta, et historique de réservation
+> donnée financière et d'annulation : l'acompte déjà  versé ,la penalité retenue ,le remboursement et date d'annulation
+> traçabilité et l'historique client : la preuve qu'une réservation a existé à une date donné 
 
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
 
