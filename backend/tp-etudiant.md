@@ -246,9 +246,11 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Séjour minimal** (Vanille, inconnu) : 24 → 27 décembre 2027 : refus (5 nuits minimum) ; 14 → 16 juillet 2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison) ; 20 → 23 décembre 2027 : accepté.
 
-**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
+**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).  
+- **Non cumulable :** implique le fait que les remise que le client possède ne peuvent pas s'additionner malgrès le fait qu'il soit valide 10% pour 7 nuits et  8% de fidelité pour les 5 visites de faly , on applique la remise le plus avantageuse pour le client donc le 10%  
+- **Non applicable :** la remise n'existe pas tant que tel ou tel  condition ne sont pas remplis (au moins 1 nuité en haute saison ne suffit pas pour la remise de fidelité)   
 
-**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
+**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?  
 
 ---
 
@@ -288,9 +290,15 @@ Autres essais :
 - Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé).
 - Séjours terminés (R9) : un séjour annulé ou futur ne compte pas.
 
-**Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
+**Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?  
+> Pour une arrivée le 14 juillet 2027, la nuit d'arrivée est encore en saison moyenne on applique les seuils normaux, et 13 jours avant tombe dans le palier 7 à 13 jours -> 30 % de pénalité.
+> Pour une arrivée le 15 juillet 2027, la nuit d'arrivée bascule en haute saison les seuils de jours sont doublés (14 jours devient 28, 7 jours devient 14). À 13 jours avant l'arrivée, on passe sous le seuil des 14 jours et on tombe dans le palier 4 à 13 jours -> 70 % de pénalité.
+
 
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
+> on effacerait toute trace de compta, et historique de réservation
+> donnée financière et d'annulation : l'acompte déjà  versé ,la penalité retenue ,le remboursement et date d'annulation
+> traçabilité et l'historique client : la preuve qu'une réservation a existé à une date donné 
 
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
 
