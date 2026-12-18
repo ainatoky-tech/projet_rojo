@@ -1,4 +1,4 @@
-# Journal d'usage de l'IA individuel (exemple rempli)
+# Journal d'usage de l'IA individuel
 
 **Nom et prénom :** RANDRIANASOLO Mbola Itokiana Olivier
 **Numéro étudiant :** ETU4379
@@ -8,15 +8,18 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication) | Aucune, réécrit à ma façon dans `NOTES.md` | Essai à la main avec deux connexions | `4e1f9a2` |
-| 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
-| 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
+| 1 | 10h50 | Assistant | Différence BEGIN vs BEGIN IMMEDIATE | Gardée | Rien, noté vite fait | Test rapide 2 connexions | `4e1f9a2` |
+| 2 | 12h30 | Assistant | Calcul devis | Rejetée | Utilisait des flottants, refait en int | 5 fév Vanille | `18f7a5d` |
+| 3 | 13h40 | Assistant | Tests fidélité | Modifiée | Enlevé un cas faux en haute saison | Exemples C, D, D2, E | `3b5a8f1` |
+| 4 | 12h15 | Gemini | Check index.php et POST /devis | Modifiée | Ajout import Disponibilite + garde bungalow | Test navigateur (avec faute de frappe 72027 puis corrigé) | `4957b5c` |
+| 5 | 13h15 | Gemini | Idée pour annuler sans le niveau 2 | Gardée | Gardé juste l'idée de séparer annuler() | Lu R13/R14 vite fait | à faire |
 
 ## Bilan personnel
 
-1. L'IA a écrit le devis avec des nombres à virgule. Le résultat donnait 215 999,99 au lieu de 216 000 sur une nuit de week-end.
-2. J'ai compris pourquoi la transaction doit commencer avant la vérification de disponibilité.
-3. R10 : les remises ne se cumulent pas, la plus forte gagne, la longue durée l'emporte à égalité.
+1. Les flottants m'ont piégé sur le devis au début.
+2. BEGIN IMMEDIATE avant la vérif ça évite les doublons.
+3. En testant sur le site j'ai tapé 10/02/72027 par erreur, au moins ça a montré qu'il n'y avait qu'un message.
+4. Pour l'annulation je verrai quand j'ai le temps de coder la route.
 
 ## Déclaration
 
