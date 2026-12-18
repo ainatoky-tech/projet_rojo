@@ -1,6 +1,6 @@
 # Journal d'usage de l'IA individuel (exemple rempli)
 
-**Nom et prénom :** RANDRIANASOLO Mbola Itokiana Olivier
+**Nom et prénom :** RANDRIANASOLO Mbola Olivier
 **Numéro étudiant :** ETU004379
 **Binôme avec :** ANDRIAMASY Tokin'Ny Aina Razoson (ETU4034)
 
