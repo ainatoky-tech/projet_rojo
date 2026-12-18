@@ -237,9 +237,10 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Séjour minimal** (Vanille, inconnu) : 24 → 27 décembre 2027 : refus (5 nuits minimum) ; 14 → 16 juillet 2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison) ; 20 → 23 décembre 2027 : accepté.
 
-**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
-
-**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
+**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).  
+- **Non cumulable :** implique le fait que les remise que le client possède ne peuvent pas s'additionner malgrès le fait qu'il soit valide 10% pour 7 nuits et  8% de fidelité pour les 5 visites de faly , on applique la remise le plus avantageuse pour le client donc le 10%  
+- **Non applicable :** la remise n'existe pas tant que tel ou tel  condition ne sont pas remplis (au moins 1 nuité en haute saison ne suffit pas pour la remise de fidelité)
+**Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?  
 
 ---
 

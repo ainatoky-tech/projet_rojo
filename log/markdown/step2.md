@@ -56,6 +56,15 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 ---
 
 # calcule à effectuer 
+> Rappel : on compte sur le type de jours pas sur la durée/nombre de jours que compose le séjours
 saison , weekend , séjour long (remise) , fidélisation (remise) : prix variable mais la remise est non cumulatif 
-**haute saison: majoration de 50%** :   
-=> prix bungalow + (prix bungalow * 50%)
+**VARIATION DE PRIX R5:**
+cela dépend entièrement des saisons(selon leur majoration en %) et du weekend(majoré 20%) 
+- vérifier si on est dans les hautes saisons et on prend ensuite leur majoration 
+- pour les calcules   ex : bungalow Vanilla 180000Ar la nuitée représente le prix à 100% (son prix normal)
+ex : 
+**standart**: considérons le fait que le séjours est tombé dans la haute saison de 15/07 au 15/12 2026
+calcule normale du séjours disons 7 jours et qu'il inclue le weekend 
+- on compte le nombre de nuit non weekend et on applique les prix saisonier = 180000 + (180000 * 20%)
+- on compte ensuite le nombre de nuit qu'on multiplie avec le jours non weekend : prix saisonnier * jours non weekend 
+- on ajoute ensuite les nuits de weekend la nuit du vendredi et samedi et on applique = prix saisonier 

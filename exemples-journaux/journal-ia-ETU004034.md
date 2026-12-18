@@ -2,7 +2,7 @@
 
 **Nom et prénom :** ANDRIAMASY Tokin'Ny Aina Razoson
 **Numéro étudiant :** ETU4034
-**Binôme avec :** RANDRIANASOLO Mbola Itokiana Olivier (ETU4379)
+**Binôme avec :** RANDRIANASOLO Mbola Itokiana Olivier (ETU4379) 
 
 ## Journal
 

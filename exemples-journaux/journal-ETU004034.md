@@ -5,14 +5,11 @@
 **Binôme avec :** RANDRIANASOLO Mbola Itokiana Olivier (ETU4379)
 
 ## Journal
-
+ 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 11h20 | 1 | Validation des dates (R1) | `91d2e6c` | Départ = arrivée : refus | `2027-2-5` acceptée à tort, lecture stricte du format |
-| 2 | 18/12 11h40 | 1 | Contrôle de capacité et d'adulte (R3, R4) | `c05a7b1` | Vanille 2 / 5 enfants : refus | Arrondi supérieur oublié au premier essai |
-| 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `2a6b9c0` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
-| 4 | 18/12 12h20 | 2 | Saison de chaque nuit (R5) | `e90d41b` | 1er mai, 14 juillet, 15 décembre | Haute saison de fin d'année : `ou`, pas `et` |
-| 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
+| 1 | 18/12 12h45 | 2 | Calcul des saisons, tarifs de nuit et séjour minimal (R5-R7) | `` | Cas A (4-7 fév) et séjour minimal Noël (24-27 déc : refus) | Calcul entier avec `intdiv` sans `float` |
+| 2 | 18/12 13h11 | 2 | Test dans la table de jeu d'essaie |  |
 
 ## Relectures croisées
 

@@ -5,7 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\TarifNuit;
 use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -72,19 +75,31 @@ Flight::route('POST /devis', function () {
     $erreurs = $verif['erreurs'];
     $reservable = false;
     $message = null;
+    $lignes = [];
+    $detail = [];
 
     if ($erreurs === [] && $verif['bungalow'] !== null) {
+        // R7 : Séjour minimal
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $minNuits = TarifNuit::sejourMinimal($nuits);
+        if (count($nuits) < $minNuits) {
+            $erreurs[] = "Séjour minimal de {$minNuits} nuits requis pour ces dates.";
+        }
+
+        // R2 : Disponibilité
         $dispo = new Disponibilite();
         if ($dispo->aConflit($pdo, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
-            $erreurs[] = 'Le bungalow n’est pas disponible sur cette période (réservation ou fermeture).';
-        } else {
+            $erreurs[] = 'Le bungalow n_est pas disponible sur cette période (réservation ou fermeture).';
+        }
+
+        // Si tout est valide, on calcule le devis complet
+        if ($erreurs === []) {
+            $devis = Devis::calculer($pdo, (int) $verif['bungalow']['prix_base'], $saisie, $dateJour);
+            $lignes = $devis['lignes'];
+            $detail = $devis['detail'];
             $reservable = true;
             $message = ['type' => 'ok', 'texte' => 'Demande acceptable.'];
         }
-    }
-
-    if ($erreurs !== []) {
-        $message = ['type' => 'erreur', 'texte' => $erreurs[0]];
     }
 
     page([
@@ -92,8 +107,8 @@ Flight::route('POST /devis', function () {
         'message' => $message,
         'resultat' => [
             'erreurs' => $erreurs,
-            'lignes' => [],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $detail,
             'reservable' => $reservable,
         ],
     ]);
