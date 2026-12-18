@@ -9,5 +9,3 @@ backend/.env
 backend/app/cache/*
 backend/app/log/*
 
-# Dépendances des fichiers frontend
-frontend/node_modules/
