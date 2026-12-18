@@ -9,3 +9,4 @@ backend/.env
 backend/app/cache/*
 backend/app/log/*
 
+log/markdown/
