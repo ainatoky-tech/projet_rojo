@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 |X| |
 | 2 | |X|
-| 3 | | |
+| 3 |X|X|
 
 ## Architecture choisie
 
@@ -18,6 +18,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - Validateur
 - TarifNuit
 - Devis
+- AnnulationReservation
+- ReservationService
 
 ## Cas limites repérés (au moins 5)
 

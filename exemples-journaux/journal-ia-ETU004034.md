@@ -9,7 +9,7 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 12h45 | Assistant Google Gemini | Architecture et calcul entier des saisons, tarifs de nuit et séjour minimal (R5-R7) | Modifiée | Adaptation des noms de méthodes et vérification des bornes de dates | Cas A (4→7 fév) et séjour minimal Noël (24→27 déc : refus) | `f72877e` |
-| 2 | 13h10 | Assistant Google Gemini | Calcul complet du devis (R8-R12) et résolution de la 404 Apache/Flight | Modifiée | Ajout de l'import `TarifNuit`, suppression du `else` erroné et configuration `.htaccess` | Vérification complète des jeux d'essai A à H sur la page | `2f4867f` |
+| 2 | 13h10 | Assistant Google Gemini | Calcul complet du devis (R8-R12) et don du code correctif 404 Apache/Flight | Modifiée | Ajout de l'import `TarifNuit`, suppression du `else` erroné et configuration `.htaccess` | Vérification complète des jeux d'essai A à H sur la page | `2f4867f` |
 
 ## Bilan personnel
 
