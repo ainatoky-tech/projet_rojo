@@ -15,7 +15,7 @@
 | 6 | 18/12 13h30 | 2 | Séjour minimal (R7) | `d4c2e76` | 24 → 27 décembre 2027 : refus | La boucle sur les nuits ne s'arrête pas à la première nuit de haute saison |
 | 7 | 18/12 14h10 | 2 | Remises, non-cumul, fidélité (R8 à R10) | `3b5a8f1` | Exemples C, D, D2, E | Fidélité absente en haute saison, testée sur E |
 | 8 | 18/12 14h40 | 2 | Taxe et acompte (R11, R12) | `f6e07c3` | Exemples G et H | Acompte arrondi au millier supérieur |
-```[cite: 10, 11]
+
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
@@ -26,6 +26,6 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | | |
+| 1 | `niveau-2` |  |
 | 2 | `niveau-2` | `f6e07c3` |
 | 3 | | |
