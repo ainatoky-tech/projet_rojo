@@ -70,3 +70,7 @@ ext-xmlwriter 8.4.28     success
 php           8.4.28     success
 ```
 
+**commande git pour enlver le suivi de fichier:**
+```bash
+git rm -r --cached docker-compose.yml docker/ .devcontainer/ backend/vendor/ frontend/node_modules/
+```

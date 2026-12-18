@@ -1,0 +1,13 @@
+# Environnement Docker et DevContainer
+docker-compose.yml
+docker/
+.devcontainer/
+
+# Dépendances et fichiers sensibles
+backend/vendor/
+backend/.env
+backend/app/cache/*
+backend/app/log/*
+
+# Dépendances des fichiers frontend
+frontend/node_modules/
