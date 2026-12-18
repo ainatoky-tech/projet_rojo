@@ -8,8 +8,6 @@ use PDO;
 final class ValidateurDemande
 {
     /**
-     * Retourne une liste de messages d'erreur (vide si la demande est valide).
-     *
      * @return array{erreurs: list<string>, date_invalide: bool, bungalow: ?array<string, mixed>}
      */
     public function valider(
@@ -21,7 +19,12 @@ final class ValidateurDemande
         int $enfants,
         string $dateJour
     ): array {
-        if (!$this->estDateValide($arrivee) || !$this->estDateValide($depart) || !$this->estDateValide($dateJour)) {
+        // R1 : vraie date AAAA-MM-JJ ; si invalide, seul ce refus est retourné.
+        if (
+            !$this->estDateValide($arrivee)
+            || !$this->estDateValide($depart)
+            || !$this->estDateValide($dateJour)
+        ) {
             return [
                 'erreurs' => ['Date invalide (format attendu : AAAA-MM-JJ et date existante).'],
                 'date_invalide' => true,
@@ -51,20 +54,21 @@ final class ValidateurDemande
             ];
         }
 
+        // R4 : au moins un adulte et 30 nuits maximum.
         if ($adultes < 1) {
             $erreurs[] = 'Il faut au moins un adulte.';
         }
         if ($enfants < 0) {
             $erreurs[] = "Le nombre d'enfants ne peut pas être négatif.";
         }
-
         if ($arrivee < $depart) {
-            $nuits = Dates::ecartJours($arrivee, $depart); // suppose que Dates::ecartJours existe dans src/Dates.php
+            $nuits = Dates::ecartJours($arrivee, $depart);
             if ($nuits > 30) {
                 $erreurs[] = 'Un séjour dure 30 nuits au plus.';
             }
         }
 
+        // R3 : adultes + ceil(enfants / 2) <= capacité.
         $placesRequises = $adultes + intdiv(max(0, $enfants) + 1, 2);
         $capacite = (int) $bungalow['capacite'];
         if ($placesRequises > $capacite) {
@@ -87,7 +91,7 @@ final class ValidateurDemande
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
             return false;
         }
-        [$a, $m, $j] = array_map('intval', explode('-', $date));
-        return checkdate($m, $j, $a);
+        [$annee, $mois, $jour] = array_map('intval', explode('-', $date));
+        return checkdate($mois, $jour, $annee);
     }
 }

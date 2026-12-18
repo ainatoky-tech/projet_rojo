@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
 use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -53,7 +54,7 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-Flight::route('POST /devis', function() {
+Flight::route('POST /devis', function () {
     $pdo = Base::ouvrir();
     $saisie = demande();
     $dateJour = jourDuFormulaire();
@@ -72,8 +73,8 @@ Flight::route('POST /devis', function() {
     $reservable = false;
     $message = null;
 
-    if ($erreurs === []) {
-        $dispo = new Bungalows\Disponibilite();
+    if ($erreurs === [] && $verif['bungalow'] !== null) {
+        $dispo = new Disponibilite();
         if ($dispo->aConflit($pdo, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
             $erreurs[] = 'Le bungalow n’est pas disponible sur cette période (réservation ou fermeture).';
         } else {
