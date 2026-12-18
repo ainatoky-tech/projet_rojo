@@ -203,6 +203,8 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+En hôtellerie, une réservation porte sur des nuits (le jour du départ n'est pas une nuit) : le client sort le matin et le client suivant s'installe l'après-midi, sans aucun chevauchement.
+Exemple de la vie réelle : le premier client quitte le bungalow Ylang le 14 janvier à 10h, l'équipe fait le ménage, puis le second client arrive le 14 janvier à 14h (c'est exactement le cas de Rakoto 10 → 14 janvier 2027 et Rasoa 14 → 16 janvier 2027). Refuser cette arrivée ferait perdre une nuit de location à Mme Voahangy.
 
 ---
 
