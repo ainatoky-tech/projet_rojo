@@ -8,10 +8,10 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 10h50 | Assistant | Différence BEGIN vs BEGIN IMMEDIATE | Gardée | Rien, noté vite fait | Test rapide 2 connexions | `4e1f9a2` |
-| 2 | 12h30 | Assistant | Calcul devis | Rejetée | Utilisait des flottants, refait en int | 5 fév Vanille | `18f7a5d` |
-| 3 | 13h40 | Assistant | Tests fidélité | Modifiée | Enlevé un cas faux en haute saison | Exemples C, D, D2, E | `3b5a8f1` |
-| 4 | 12h15 | Gemini | Check index.php et POST /devis | Modifiée | Ajout import Disponibilite + garde bungalow | Test navigateur (avec faute de frappe 72027 puis corrigé) | `4957b5c` |
+| 1 | 10h50 | Assistant | Différence BEGIN vs BEGIN IMMEDIATE | Gardée | Rien, noté vite fait | Test rapide 2 connexions | `9be2e9a` |
+| 2 | 12h30 | Assistant | Calcul devis | Rejetée | Utilisait des flottants, refait en int | 5 fév Vanille | `9be2e9a` |
+| 3 | 13h40 | Assistant | Tests fidélité | Modifiée | Enlevé un cas faux en haute saison | Exemples C, D, D2, E | `9be2e9a` |
+| 4 | 12h15 | Gemini | Check index.php et POST /devis | Modifiée | Ajout import Disponibilite + garde bungalow | Test navigateur (avec faute de frappe 72027 puis corrigé) | `9be2e9a` |
 | 5 | 13h15 | Gemini | Idée pour annuler sans le niveau 2 | Gardée | Gardé juste l'idée de séparer annuler() | Lu R13/R14 vite fait | à faire |
 
 ## Bilan personnel
