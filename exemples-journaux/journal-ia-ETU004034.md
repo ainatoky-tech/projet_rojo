@@ -8,15 +8,14 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` : le départ et l'arrivée du même jour étaient refusés | Tableau de l'énoncé : 4 cas sur 4, essai Ylang 14 → 16 janvier | `b73c0d8` |
-| 2 | 11h35 | Assistant X, modèle Y | Pourquoi `2027-2-5` est acceptée par ma validation | Gardée | Lecture stricte du format avec `Dates::lire` | Jeu d'essai « départ = arrivée » et essai avec `curl` | `91d2e6c` |
-| 3 | 15h05 | Assistant X, modèle Y | Seuils d'annulation en haute saison | Modifiée | Seuil de 14 jours mal placé : refait avec ma table de décision | Annulations du 28 juillet et du 7 août 2027 | `2a6b9c0` |
+| 1 | 12h45 | Assistant Google Gemini | Architecture et calcul entier des saisons, tarifs de nuit et séjour minimal (R5-R7) | Modifiée | Adaptation des noms de méthodes et vérification des bornes de dates | Cas A (4→7 fév) et séjour minimal Noël (24→27 déc : refus) | `f72877e` |
+| 2 | 13h10 | Assistant Google Gemini | Calcul complet du devis (R8-R12) et résolution de la 404 Apache/Flight | Modifiée | Ajout de l'import `TarifNuit`, suppression du `else` erroné et configuration `.htaccess` | Vérification complète des jeux d'essai A à H sur la page | `2f4867f` |
 
 ## Bilan personnel
 
-1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».
-2. J'ai compris pourquoi la comparaison de textes `AAAA-MM-JJ` fonctionne pour les dates.
-3. R14 : seule la nuit d'arrivée décide de la saison de l'annulation, pas le reste du séjour.
+1. l'import `use Bungalows\TarifNuit;` manquait du fait que le namespace dans TarifNuit à été omis
+2. problème de .htdaccess résolu par l'ajout de ``RewriteRule ^(.*)$ index.php [QSA,L]`` à cause de l'erreur 404 retourné par le navigateur
+3. R11 (taxe de séjour de 2 000 Ar par adulte et par nuit, plafonnée aux 7 premières nuits uniquement, enfants exonérés) et R6 (majoration week-end vendredi/samedi multipliée avec la saison) Des rêgles que je peux expliqué.
 
 ## Déclaration
 
