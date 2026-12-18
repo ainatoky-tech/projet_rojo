@@ -5,6 +5,11 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Devis;
+use Bungalows\Disponibilite;
+use Bungalows\TarifNuit;
+use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,9 +57,61 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function () {
+    $pdo = Base::ouvrir();
+    $saisie = demande();
+    $dateJour = jourDuFormulaire();
+
+    $validateur = new ValidateurDemande();
+    $verif = $validateur->valider(
+        $pdo,
+        $saisie['id_bungalow'],
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $saisie['adultes'],
+        $saisie['enfants'],
+        $dateJour
+    );
+    $erreurs = $verif['erreurs'];
+    $reservable = false;
+    $message = null;
+    $lignes = [];
+    $detail = [];
+
+    if ($erreurs === [] && $verif['bungalow'] !== null) {
+        // R7 : Séjour minimal
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $minNuits = TarifNuit::sejourMinimal($nuits);
+        if (count($nuits) < $minNuits) {
+            $erreurs[] = "Séjour minimal de {$minNuits} nuits requis pour ces dates.";
+        }
+
+        // R2 : Disponibilité
+        $dispo = new Disponibilite();
+        if ($dispo->aConflit($pdo, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+            $erreurs[] = 'Le bungalow n_est pas disponible sur cette période (réservation ou fermeture).';
+        }
+
+        // Si tout est valide, on calcule le devis complet
+        if ($erreurs === []) {
+            $devis = Devis::calculer($pdo, (int) $verif['bungalow']['prix_base'], $saisie, $dateJour);
+            $lignes = $devis['lignes'];
+            $detail = $devis['detail'];
+            $reservable = true;
+            $message = ['type' => 'ok', 'texte' => 'Demande acceptable.'];
+        }
+    }
+
+    page([
+        'saisie' => $saisie + ['jour' => $dateJour],
+        'message' => $message,
+        'resultat' => [
+            'erreurs' => $erreurs,
+            'lignes' => $lignes,
+            'detail' => $detail,
+            'reservable' => $reservable,
+        ],
+    ]);
+});
 
 Flight::start();

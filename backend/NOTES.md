@@ -1,19 +1,23 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** RANDRIANASOLO Mbola Itokiana Olivier et ANDRIAMASY Tokin'Ny Aina Razoson
 **Groupe / classe :**
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 |X| |
+| 2 | |X|
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+- Disponibilite
+- Validateur
+- TarifNuit
+- Devis
 
 ## Cas limites repérés (au moins 5)
 
@@ -35,3 +39,4 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+- page 404 , manque de .htdaccess , ajout du .htdaccess dans public 
