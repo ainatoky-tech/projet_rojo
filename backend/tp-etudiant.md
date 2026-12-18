@@ -172,6 +172,13 @@ Avant de coder, complétez ce tableau à la main :
 | 10 → 12 janvier | 10 → 12 janvier | Oui (identiques) |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
+Condition : debut1 < fin2 et fin1 > debut2 (en hôtellerie, les bornes sont semi-ouvertes [arrivée, départ[, donc 14 ne chevauche pas 14).
+
+Schéma sur une droite :
+10      12   13   14   15   16         20
+[================= P1 =================)
+              [========= P2 =========)      -> chevauchement (10 < 15 et 14 > 13)
+                   [===== P2' =====)       -> pas de conflit (14 < 14 est faux)
 
 ## Jeux d'essai
 
