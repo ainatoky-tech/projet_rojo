@@ -1,0 +1,272 @@
+root@72fa96ca4cc1:/var/www/html/backend# composer create-project flightphp/skeleton /tmp/flight-temp --no-install
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Creating a "flightphp/skeleton" project at "/tmp/flight-temp"
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Installing flightphp/skeleton (v2.0.2)
+  - Downloading flightphp/skeleton (v2.0.2)
+  - Installing flightphp/skeleton (v2.0.2): Extracting archive
+Created project in /tmp/flight-temp
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+> @php -r "if (!file_exists('app/config/config.php')) { copy('app/config/config_sample.php', 'app/config/config.php'); }"
+> @php -r "if (!file_exists('.env') && file_exists('.env.example')) { copy('.env.example', '.env'); }"
+> @php -r "if (!file_exists('.runway-config.json')) { file_put_contents('.runway-config.json', json_encode(['index_root' => 'public/index.php', 'app_root' => 'app/'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL); }"
+> @php -r "@mkdir('app/cache', 0775, true); @mkdir('app/cache/twig', 0775, true); @mkdir('app/log', 0775, true);"
+root@72fa96ca4cc1:/var/www/html/backend# cp -rf /tmp/flight-temp/* /var/www/html/backend/
+root@72fa96ca4cc1:/var/www/html/backend# cp -rf /tmp/flight-temp/.[!.]* /var/www/html/backend/ 2>/dev/null || true
+root@72fa96ca4cc1:/var/www/html/backend# rm -rf /tmp/flight-temp
+root@72fa96ca4cc1:/var/www/html/backend# composer update
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Composer could not detect the root package (flightphp/skeleton) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Loading composer repositories with package information
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Updating dependencies
+Lock file operations: 42 installs, 0 updates, 0 removals
+  - Locking adhocore/cli (v1.9.4)
+  - Locking doctrine/instantiator (2.2.0)
+  - Locking flightphp/active-record (v0.7.3)
+  - Locking flightphp/runway (v1.2.6)
+  - Locking flightphp/session (v0.3.1)
+  - Locking flightphp/tracy-extensions (v0.2.8)
+  - Locking level-2/dice (4.0.4)
+  - Locking myclabs/deep-copy (1.14.0)
+  - Locking nette/php-generator (v4.2.5)
+  - Locking nette/utils (v4.1.6)
+  - Locking nikic/php-parser (v5.10.0)
+  - Locking phar-io/manifest (2.0.4)
+  - Locking phar-io/version (3.2.1)
+  - Locking phpstan/phpstan (1.12.34)
+  - Locking phpunit/php-code-coverage (9.2.32)
+  - Locking phpunit/php-file-iterator (3.0.6)
+  - Locking phpunit/php-invoker (3.1.1)
+  - Locking phpunit/php-text-template (2.0.4)
+  - Locking phpunit/php-timer (5.0.3)
+  - Locking phpunit/phpunit (9.6.39)
+  - Locking sebastian/cli-parser (1.0.2)
+  - Locking sebastian/code-unit (1.0.8)
+  - Locking sebastian/code-unit-reverse-lookup (2.0.3)
+  - Locking sebastian/comparator (4.0.10)
+  - Locking sebastian/complexity (2.0.3)
+  - Locking sebastian/diff (4.0.6)
+  - Locking sebastian/environment (5.1.5)
+  - Locking sebastian/exporter (4.0.9)
+  - Locking sebastian/global-state (5.0.8)
+  - Locking sebastian/lines-of-code (1.0.4)
+  - Locking sebastian/object-enumerator (4.0.4)
+  - Locking sebastian/object-reflector (2.0.4)
+  - Locking sebastian/recursion-context (4.0.7)
+  - Locking sebastian/resource-operations (3.0.4)
+  - Locking sebastian/type (3.2.1)
+  - Locking sebastian/version (3.0.2)
+  - Locking symfony/deprecation-contracts (v3.8.1)
+  - Locking symfony/polyfill-ctype (v1.37.0)
+  - Locking symfony/polyfill-mbstring (v1.44.1)
+  - Locking theseer/tokenizer (1.3.1)
+  - Locking tracy/tracy (v2.12.3)
+  - Locking twig/twig (v3.31.1)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 42 installs, 0 updates, 0 removals
+  - Downloading flightphp/active-record (v0.7.3)
+  - Downloading nette/utils (v4.1.6)
+  - Downloading nette/php-generator (v4.2.5)
+  - Downloading adhocore/cli (v1.9.4)
+  - Downloading flightphp/runway (v1.2.6)
+  - Downloading flightphp/session (v0.3.1)
+  - Downloading tracy/tracy (v2.12.3)
+  - Downloading flightphp/tracy-extensions (v0.2.8)
+  - Downloading level-2/dice (4.0.4)
+  - Downloading phpstan/phpstan (1.12.34)
+  - Downloading sebastian/version (3.0.2)
+  - Downloading sebastian/type (3.2.1)
+  - Downloading sebastian/resource-operations (3.0.4)
+  - Downloading sebastian/recursion-context (4.0.7)
+  - Downloading sebastian/object-reflector (2.0.4)
+  - Downloading sebastian/object-enumerator (4.0.4)
+  - Downloading sebastian/global-state (5.0.8)
+  - Downloading sebastian/exporter (4.0.9)
+  - Downloading sebastian/environment (5.1.5)
+  - Downloading sebastian/diff (4.0.6)
+  - Downloading sebastian/comparator (4.0.10)
+  - Downloading sebastian/code-unit (1.0.8)
+  - Downloading sebastian/cli-parser (1.0.2)
+  - Downloading phpunit/php-timer (5.0.3)
+  - Downloading phpunit/php-text-template (2.0.4)
+  - Downloading phpunit/php-invoker (3.1.1)
+  - Downloading phpunit/php-file-iterator (3.0.6)
+  - Downloading theseer/tokenizer (1.3.1)
+  - Downloading nikic/php-parser (v5.10.0)
+  - Downloading sebastian/lines-of-code (1.0.4)
+  - Downloading sebastian/complexity (2.0.3)
+  - Downloading sebastian/code-unit-reverse-lookup (2.0.3)
+  - Downloading phpunit/php-code-coverage (9.2.32)
+  - Downloading phar-io/version (3.2.1)
+  - Downloading phar-io/manifest (2.0.4)
+  - Downloading myclabs/deep-copy (1.14.0)
+  - Downloading symfony/polyfill-mbstring (v1.44.1)
+  - Downloading doctrine/instantiator (2.2.0)
+  - Downloading phpunit/phpunit (9.6.39)
+  - Downloading symfony/polyfill-ctype (v1.37.0)
+  - Downloading symfony/deprecation-contracts (v3.8.1)
+  - Downloading twig/twig (v3.31.1)
+  - Installing flightphp/active-record (v0.7.3): Extracting archive
+  - Installing nette/utils (v4.1.6): Extracting archive
+  - Installing nette/php-generator (v4.2.5): Extracting archive
+  - Installing adhocore/cli (v1.9.4): Extracting archive
+  - Installing flightphp/runway (v1.2.6): Extracting archive
+  - Installing flightphp/session (v0.3.1): Extracting archive
+  - Installing tracy/tracy (v2.12.3): Extracting archive
+  - Installing flightphp/tracy-extensions (v0.2.8): Extracting archive
+  - Installing level-2/dice (4.0.4): Extracting archive
+  - Installing phpstan/phpstan (1.12.34): Extracting archive
+  - Installing sebastian/version (3.0.2): Extracting archive
+  - Installing sebastian/type (3.2.1): Extracting archive
+  - Installing sebastian/resource-operations (3.0.4): Extracting archive
+  - Installing sebastian/recursion-context (4.0.7): Extracting archive
+  - Installing sebastian/object-reflector (2.0.4): Extracting archive
+  - Installing sebastian/object-enumerator (4.0.4): Extracting archive
+  - Installing sebastian/global-state (5.0.8): Extracting archive
+  - Installing sebastian/exporter (4.0.9): Extracting archive
+  - Installing sebastian/environment (5.1.5): Extracting archive
+  - Installing sebastian/diff (4.0.6): Extracting archive
+  - Installing sebastian/comparator (4.0.10): Extracting archive
+  - Installing sebastian/code-unit (1.0.8): Extracting archive
+  - Installing sebastian/cli-parser (1.0.2): Extracting archive
+  - Installing phpunit/php-timer (5.0.3): Extracting archive
+  - Installing phpunit/php-text-template (2.0.4): Extracting archive
+  - Installing phpunit/php-invoker (3.1.1): Extracting archive
+  - Installing phpunit/php-file-iterator (3.0.6): Extracting archive
+  - Installing theseer/tokenizer (1.3.1): Extracting archive
+  - Installing nikic/php-parser (v5.10.0): Extracting archive
+  - Installing sebastian/lines-of-code (1.0.4): Extracting archive
+  - Installing sebastian/complexity (2.0.3): Extracting archive
+  - Installing sebastian/code-unit-reverse-lookup (2.0.3): Extracting archive
+  - Installing phpunit/php-code-coverage (9.2.32): Extracting archive
+  - Installing phar-io/version (3.2.1): Extracting archive
+  - Installing phar-io/manifest (2.0.4): Extracting archive
+  - Installing myclabs/deep-copy (1.14.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing doctrine/instantiator (2.2.0): Extracting archive
+  - Installing phpunit/phpunit (9.6.39): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing twig/twig (v3.31.1): Extracting archive
+  0/42 [>---------------------------]   0%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+  2/42 [=>--------------------------]   4%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+  5/42 [===>------------------------]  11%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+  8/42 [=====>----------------------]  19%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 12/42 [========>-------------------]  28%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 17/42 [===========>----------------]  40%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 20/42 [=============>--------------]  47%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 26/42 [=================>----------]  61%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 30/42 [====================>-------]  71%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 34/42 [======================>-----]  80%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 35/42 [=======================>----]  83%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 36/42 [========================>---]  85%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 38/42 [=========================>--]  90%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 39/42 [==========================>-]  92%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 40/42 [==========================>-]  95%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+ 41/42 [===========================>]  97%Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+4 package suggestions were added by new dependencies, use `composer suggest` to see details.
+Generating autoload files
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+32 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+No security vulnerability advisories found.

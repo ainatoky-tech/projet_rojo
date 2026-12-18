@@ -1,0 +1,48 @@
+root@72fa96ca4cc1:/var/www/html/backend# composer require flightphp/core
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Warning from https://repo.packagist.org: You are using an outdated version of Composer, which is missing security fixes. Upgrade to the latest Composer 2.x (or the latest 2.2 LTS if you are stuck on PHP 5.3-7.1) by running `composer self-update`. See https://getcomposer.org/download/
+./composer.json has been created
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Running composer update flightphp/core
+Loading composer repositories with package information
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Updating dependencies
+Lock file operations: 1 install, 0 updates, 0 removals
+  - Locking flightphp/core (v3.19.5)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 1 install, 0 updates, 0 removals
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+  - Downloading flightphp/core (v3.19.5)
+  - Installing flightphp/core (v3.19.5): Extracting archive
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+4 package suggestions were added by new dependencies, use `composer suggest` to see details.
+Generating autoload files
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/bin/composer/src/Composer/Util/Silencer.php:36
+No security vulnerability advisories found.
+Using version ^3.19 for flightphp/core
